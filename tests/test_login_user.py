@@ -1,8 +1,7 @@
 import allure
-import requests
 
-import urls
 from data import Messages
+from helpers import login_user, generate_random_email
 
 
 @allure.feature("Логин пользователя")
@@ -12,9 +11,8 @@ class TestLoginUser:
     def test_login_existing_user_success(self, created_user):
         user, _ = created_user
 
-        response = requests.post(
-            urls.LOGIN_USER,
-            json={
+        response = login_user(
+            {
                 "email": user["email"],
                 "password": user["password"]
             }
@@ -28,10 +26,9 @@ class TestLoginUser:
 
     @allure.title("Вход с неверным логином и паролем")
     def test_login_with_wrong_email_and_password_returns_error(self):
-        response = requests.post(
-            urls.LOGIN_USER,
-            json={
-                "email": "wrong_user@yandex.ru",
+        response = login_user(
+            {
+                "email": generate_random_email(),
                 "password": "wrong_password"
             }
         )
